@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack - Carbon Footprint Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>EcoTrack</h1>
+      <p>Estimate & visualize your daily carbon footprint</p>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+        <h2>Add Daily Activities</h2>
+
+        <div class="form-row">
+          <div>
+            <label>Date</label>
+            <input id="date" type="date">
+          </div>
+
+          <div>
+            <label>Transport Type</label>
+            <select id="transportType">
+              <option value="car">Car (petrol)</option>
+              <option value="bus">Bus</option>
+              <option value="train">Train</option>
+              <option value="bike">Bike / Walk</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Transport Distance (km)</label>
+            <input id="transportKm" type="number" placeholder="e.g. 12">
+          </div>
+          <div>
+            <label>Electricity (kWh)</label>
+            <input id="electricity" type="number" placeholder="e.g. 6">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Gas (liters)</label>
+            <input id="gas" type="number" placeholder="e.g. 1">
+          </div>
+          <div>
+            <label>Meat Servings</label>
+            <input id="meat" type="number" placeholder="e.g. 1">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Shopping Spend</label>
+            <input id="spend" type="number" placeholder="e.g. 200">
+          </div>
+          <button id="addEntry">Add Entry</button>
+        </div>
+
+        <h3>Entries</h3>
+        <div id="entries" class="entry-list"></div>
+      </main>
+
+      <aside class="card charts">
+        <h2>Charts</h2>
+
+        <div class="chart-box">
+          <h4>Emissions Breakdown</h4>
+          <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h4>Trend Over Time</h4>
+          <canvas id="lineChart"></canvas>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
